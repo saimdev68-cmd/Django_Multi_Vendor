@@ -1,0 +1,47 @@
+{% extends "vendor_base.html" %}
+
+{% block title %}My Payment{% endblock  %}
+
+{% block content %}
+{% for payment in payments %}
+<h2>Transaction Amount : ${{payment.amount}}</h2>
+<p><strong>Transaction Date : {{payment.created_at|date}}</strong></p>
+<p><strong>Transaction Time : {{payment.created_at|time}}</strong></p>
+<hr>
+{% endfor %}
+{% if page_obj.has_previous %}
+<a href="?order={{request.GET.order}}&page={{page_obj.previous_page_number}}">Previous</a>
+{% else %}
+<span>Previous</span>
+{% endif %}
+
+{% if page_obj.number > 3 %}
+    <a href="?order={{request.GET.order}}&page=1">1</a>
+    {% if page_obj.number > 4 %}
+        <span>...</span>
+    {% endif %}
+{% endif %}
+
+{% for num in page_obj.paginator.page_range %}
+    {% if num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+        {% if num == page_obj.number %}
+            <span>{{num}}</span>
+        {% else %}
+            <a href="?order={{request.GET.order}}&page={{num}}">{{num}}</a>
+        {% endif %}
+    {% endif %}
+{% endfor %}
+
+{% if page_obj.number < page_obj.paginator.num_pages|add:"-2" %}
+    {% if page_obj.number < page_obj.paginator.num_pages|add:"-3" %}
+        <span>...</span>
+    {%endif %}
+    <a href="?order={{request.GET.order}}&page={{page_obj.paginator.num_pages}}">{{page_obj.paginator.num_pages}}</a>
+{% endif %}
+
+{% if page_obj.has_next %}
+<a href="?order={{request.GET.order}}&page={{page_obj.next_page_number}}">Next</a>
+{% else %}
+<span>Next</span>
+{% endif %}
+{% endblock  %}

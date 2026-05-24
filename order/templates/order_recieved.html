@@ -1,0 +1,69 @@
+{% extends "vendor_base.html" %}
+
+{% block title %}Order Recieved{% endblock %}
+
+{% block content %}
+<nav>
+    <ul>
+        <li><a href="?status={{request.GET.status}}&order=old">Oldest</a></li>
+        <li><a href="?status={{request.GET.status}}&order=new">Newest</a></li>
+        <li><a href="?order={{request.GET.order}}&status=pending">Pending Order</a></li>
+        <li><a href="?order={{request.GET.order}}&status=process">Process Order</a></li>
+        <li><a href="?order={{request.GET.order}}&status=delivered">Delivered Order</a></li>
+        <li><a href="?order={{request.GET.order}}&status=return">Return Order</a></li>
+    </ul>
+</nav>
+{% for order in orders %}
+<h2>Order # {{order.id}}</h2>
+<h2>{{order.product.name}}</h2>
+{% if order.product.image %}
+<img src="{{order.product.image.url}}" width="200" height="200" alt="">
+{% endif %}
+<p><strong>Price : ${{order.product.price}}</strong></p>
+<p><strong>Status : {{order.status}}</strong></p>
+<p><strong>Quantity : {{order.quantity}}</strong></p>
+<h3>Grand Total : {{order.sub_total}}</h3>
+{% if order.status == 'pending' %}
+<form action="{% url "order:order_processing" order.id %}" method="post">
+    {% csrf_token %}
+    <button type="submit">Process</button>
+</form>
+{% endif %}
+<hr>
+{% endfor %}
+{% if page_obj.has_previous %}
+<a href="?status={{request.GET.status}}&order={{request.GET.order}}&page={{page_obj.previous_page_number}}">Previous</a>
+{% else %}
+<span>Previous</span>
+{% endif %}
+
+{% if page_obj.number > 3 %}
+    <a href="?status={{request.GET.status}}order={{request.GET.order}}&&page=1">1</a>
+    {% if page_obj.number > 4 %}
+        <span>...</span>
+    {% endif %}
+{% endif %}
+
+{% for num in page_obj.paginator.page_range %}
+    {% if num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+        {% if num == page_obj.number %}
+            <span>{{num}}</span>
+        {% else %}
+            <a href="?status={{request.GET.status}}&order={{request.GET.order}}&page={{num}}">{{num}}</a>
+        {% endif %}
+    {% endif %}
+{% endfor %}
+
+{% if page_obj.number < page_obj.paginator.num_pages|add:"-2" %}
+    {% if page_obj.number < page_obj.paginator.num_pages|add:"-3" %}
+        <span>...</span>
+    {%endif %}
+    <a href="?status={{request.GET.status}}&order={{request.GET.order}}&page={{page_obj.paginator.num_pages}}">{{page_obj.paginator.num_pages}}</a>
+{% endif %}
+
+{% if page_obj.has_next %}
+<a href="?status={{request.GET.status}}&order={{request.GET.order}}&page={{page_obj.next_page_number}}">Next</a>
+{% else %}
+<span>Next</span>
+{% endif %}
+{% endblock %}

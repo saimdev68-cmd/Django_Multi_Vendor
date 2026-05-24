@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Information</title>
+</head>
+<body>
+    {% if messages %}
+    {% for messsage in messages %}
+    <p>{{message}}</p>
+    {% endfor %}
+    {% endif %}
+    <h1>Provide us delivery information :</h1>
+    <form action="" method="post">
+        {% csrf_token %}
+        Full Name :<input type="text" name="full_name" value="{{data.full_name|default:""}}"><br>
+        Phone Number :<input type="text" name="phone_number" value="{{data.phone_number|default:""}}"><br>
+        Address : <textarea name="address" id="">{{data.address|default:""}}</textarea><br>
+        <button type="submit">Confirm information</button><br>
+    </form>
+</body>
+</html>

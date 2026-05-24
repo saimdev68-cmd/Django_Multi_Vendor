@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}My Cart{% endblock  %}
+
+{% block content %}
+<h1>My Cart</h1>
+<a href="{% url "order:order_information" %}">Order</a>
+{% if items %}
+    {% for item in items %}
+    <h1>{{item.product.name}}</h1>
+    <img src="{{item.product.image.url}}" width="300" height="200" alt="">
+    <p>Price : ${{item.product.price}}</p>
+    <p>Quantity : {{item.quantity}}</p>
+    <form action="{% url "cart:increase_quantity" item.id %}" method="post">
+        {% csrf_token %}
+        <button type="submit">+</button>
+    </form>
+    <form action="{% url "cart:decrease_quantity" item.id %}" method="post">
+        {% csrf_token %}
+        <button type="submit">-</button>
+    </form>
+    <form action="{% url "cart:delete_from_cart" item.id %}" method="post">
+        {% csrf_token %}
+        <button type="submit">Del</button>
+    </form>
+    <h3>Product Total : ${{item.product_total}}</h3>
+    {% endfor %}
+    <h2>Grand Total : ${{cart.cart_total}}</h2>
+{% else %}
+<p>Cart is empty .</p>
+{% endif %}
+{% endblock  %}

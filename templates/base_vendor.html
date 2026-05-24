@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        header {
+            background: #1e293b;
+            padding: 15px 40px;
+        }
+
+        nav ul {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .logo {
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+        }
+
+        main {
+            min-height: 80vh;
+            padding: 30px;
+        }
+
+        footer {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 40px;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: bold;
+            margin-right: auto;
+            color: #38bdf8;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <ul>
+            <li class="brand">Vendor Panel</li>
+
+            {% if not exist %}
+                <li><a href="{% url 'vendor:add' %}">Create Shop</a></li>
+            {% else %}
+                <li><a href="{% url 'vendor:edit' %}">Edit Shop</a></li>
+                <li><a href="{% url 'vendor:bank_add' %}">Add Bank</a></li>
+
+                <li>
+                    <a href="{% url "vendor:detail" %}">
+                        <img 
+                            src="{{ user.vendor.shop_logo.url }}" 
+                            width="50" 
+                            height="50" 
+                            class="logo"
+                            alt="Shop Logo"
+                        >
+                    </a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+</header>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <p>© 2026 Multi Vendor Ecommerce | Vendor Dashboard</p>
+</footer>
+
+</body>
+</html>

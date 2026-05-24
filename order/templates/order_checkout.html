@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+</head>
+<body>
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{message}}</p>
+        {% endfor %}
+    {% endif %}
+    <h1>Order Checkout</h1>
+    <h2>Full Name : {{data.full_name}}</h2>
+    <p><strong>Phone Number : {{data.phone_number}}</strong></p>
+    <p>Address : {{data.address}}</p>
+    {% for item in items %}
+    <h2>{{item.product.name}}</h2>
+    <img src="{{item.product.image.url}}" width="300px" height="200px" alt="">
+    <p>Price : ${{item.product.price}}</p>
+    <p>Quantity : {{item.quantity}}</p>
+    <h3>Sub Total : ${{item.product_total}}</h3>
+    {% endfor %}
+    <h2>Grand Total : ${{cart.cart_total}}</h2>
+    <form action="" method="post">
+        {% csrf_token %}
+        <button type="submit">Order Placed</button>
+    </form>
+</body>
+</html>

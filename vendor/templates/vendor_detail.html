@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Shop Name : {{vendor.shop_name}}</h2>
+    {% if vendor.shop_logo %}
+    <img src="{{vendor.shop_logo.url}}" width="100" height="100" alt="">
+    {% endif %}
+    <p>Address : {{vendor.warehouse_address}}</p>
+    <p>Phone NUmber : {{vendor.phone_number}}</p>
+    <p>CReated At : {{vendor.created_at}}</p>
+    <p>Last Updated At : {{vendor.updated_at}}</p>
+    <p>Approved Status : {{vendor.status}}</p>
+    {% for bank_account in vendor.bank_accounts.all %}
+    <h3>Bank Name : {{bank_account.bank_name}}</h3>
+    <p>Account Title : {{bank_account.bank_account_title}}</p>
+    <p>Account Number : {{bank_account.bank_account_number}}</p>
+    <p>Created At : {{bank_account.created_at}}</p>
+    <p>Update at : {{bank_account.updated_at}}</p>
+    <p>is active : {{bank_account.is_active}}</p>
+    <p>Is default : {{bank_account.is_default}}</p>
+    <a href="{% url "vendor:bank_edit" bank_account.id%}">Edit</a>
+    {% endfor %}
+</body>
+</html>

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}{{product.name}}{% endblock  %}
+{% block content %}
+<h1>{{product.name}} | {{product.category.name}}</h1>
+<h2>Rating : {% for i in "12345" %}{% if forloop.counter <= avg_rating %}⭐{% else %}☆{% endif %}{% endfor %} {{avg_rating}}</h2>
+{% if product.vendor == user.vendor %}
+<a href="{% url "product:product_update" product.id %}">Update</a>
+<form action="{% url "product:product_delete" product.id %}" method="post" onsubmit="return confirm('Are you sure?')">
+    {% csrf_token %}
+    <button type="submit">Delete</button>
+</form>
+{% endif %}
+<img src="{{product.image.url}}" width="800" height="400" alt=""><br>
+{% if user.is_authenticated and not user.is_vendor %}
+    {% if product.stock > 0 %}
+    <form action="{% url "cart:add_to_cart" product.id %}" method="post">
+        {% csrf_token %}
+        <button type="submit">Add to cart</button>
+    </form>
+    {% else %}
+    <button disabled>Out of stock</button>
+    {% endif %}
+{% endif %}
+<h2>Price : ${{product.price}} | Old Price : ${{product.old_price}}</h2>
+<h2>Description : </h2>
+<p>{{product.description|linebreaksbr}}</p>
+<h3>Stock : {{product.stock}}</h3>
+{% if user.is_authenticated and not user.is_vendor %}
+<h2>Add Review</h2>
+<form action="{% url "product:review_create" product.id %}" method="post">
+    {% csrf_token %}
+    {{form.as_p}}
+    <button type="submit">Review</button>
+</form>
+{% endif %}
+<h1>Review</h1>
+{% for review in reviews %}
+<p>{{review.user.username}}</p>
+{% for i in "12345" %}
+{% if forloop.counter <= review.rating %}
+    ⭐
+{% else %}
+    ☆
+{% endif %}
+{% endfor %}
+<p>{{review.comment|linebreaksbr}}</p>
+{% if review.user == user %}
+<a href="{% url "review:review_update" review.id %}">Update</a>
+<form action="{% url "review:review_delete" review.id %}" method="post"
+onsubmit="return confirm ('Are you sure?')">
+    {% csrf_token %}
+    <button type="submit">Delete</button>
+</form>
+{% endif %}
+<hr>
+{% endfor %}
+{% endblock  %}
